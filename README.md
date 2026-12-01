@@ -1,92 +1,144 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+#### Project: QuickFix - A Mechanic Finder App ####
 
-# Getting Started
+
+*** Getting Started ***
+
 
 > **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
-## Step 1: Start Metro
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+*** Step 1. Overview ***
 
-To start the Metro dev server, run the following command from the root of your React Native project:
 
-```sh
-# Using npm
-npm start
+QuickFix is a cross-platform mobile application developed using *** React Native (frontend) ***, *** Node.js/Express (backend) ***, and *** MongoDB (database)***.
+The app helps users find nearby mechanics in case of vehicle breakdown, book services, and make secure payments via Stripe.
+It supports three roles:
+1. Admin: Manages users/customers and mechanics.
+2. Mechanic: Provides services and manages bookings.
+3. Customer/User: Finds mechanics, requests services, and makes payments.
 
-# OR using Yarn
-yarn start
-```
 
-## Step 2: Build and run your app
+*** Step 2. Software Requirements ***
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
 
-### Android
+1. Node.js (v18+ recommended)
 
-```sh
-# Using npm
-npm run android
+2. npm (comes with Node.js)
 
-# OR using Yarn
-yarn android
-```
+3. MongoDB (local or cloud e.g., MongoDB Atlas)
 
-### iOS
+4. React Native CLI
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+5. Android Studio (for Android emulator) OR a physical Android device
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+6. Stripe account (for test mode payments)
 
-```sh
-bundle install
-```
+7. VS Code
 
-Then, and every time you update your native dependencies, run:
 
-```sh
-bundle exec pod install
-```
+*** Step 3. Global Dependencies (before running project) ***
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+1. Install React Native CLI globally (if not installed):
 
-```sh
-# Using npm
-npm run ios
+    npm install -g react-native-cli
 
-# OR using Yarn
-yarn ios
-```
+2. Install Android Studio and SDK tools (set PATH for adb).
+
+3. Install MongoDB (if examiner runs it locally).
+
+
+*** Step 4. Installation & Configuration ***
+
+
+1. Download the project or Extract the Project.
+
+2. Connect an Android device via USB/ Wireless Debugging or start an emulator.
+
+3. Open VS code.
+
+4. From the menu, select*File Open*, then select the extracted project folder.
+
+5. For Backend Setup run the following command from the root of your React Native project.
+
+    cd QuickFix/Backend
+
+    npm install
+
+6. Create .env File (inside Backend folder) with:
+
+    PORT=5000
+    MONGO_URI=mongodb://localhost:27017/quickfix
+    JWT_SECRET=yourSecretKey
+    STRIPE_SECRET_KEY=yourStripeSecretKey
+
+7. Run the Backend Server 
+
+    npm start
+
+8. For Frontend Setup run the following command from the root of your React Native project 
+
+    cd Frontend
+
+    npm install
+
+9. To Start Metro run following command in one terminal.
+
+    npx react-native start 
+
+10. Build and run your app run following command in another terminal.
+
+    npx react-native run-android 
+
+11. Database Setup (MongoDB)
+
+    # If using local MongoDB
+
+    - Import Database/quickfix_db_dump.json (or .bson) into MongoDB.
+
+    # If using MongoDB Atlas
+
+    - mongodb+srv://username:password@cluster0.mongodb.net/quickfix
+
+    - Update MONGO_URI in .env with your Atlas connection string.
 
 If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Congratulations!
+You've successfully run your React Native App. 
 
-## Step 3: Modify your app
 
-Now that you have successfully run the app, let's make changes!
+*** Step 5. How to Use the Project ***
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+Login as 
+- User
+- Mechanic  
+- Admin depending on credentials.
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
 
-## Congratulations! :tada:
+*** Step 6. Stripe Test Payment ***
 
-You've successfully run and modified your React Native App. :partying_face:
 
-### Now what?
+For testing payments, use the following test card:
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+- Card Number: 4242 4242 4242 4242
+
+- Expiry: 12/34
+
+- CVC: 123
+
+- ZIP: 12345
+
 
 # Troubleshooting
 
+
 If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
 
+
+
 # Learn More
+
 
 To learn more about React Native, take a look at the following resources:
 
@@ -95,3 +147,4 @@ To learn more about React Native, take a look at the following resources:
 - [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
 - [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+# QuickFix-A-MechanicFinderApp
